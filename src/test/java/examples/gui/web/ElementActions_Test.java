@@ -2,7 +2,9 @@ package examples.gui.web;
 
 import com.shaft.driver.SHAFT;
 import com.shaft.enums.internal.ClipboardAction;
+import io.qameta.allure.*;
 import jdk.jfr.Description;
+import jdk.jfr.Label;
 import org.openqa.selenium.By;
 
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -13,15 +15,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 //@Listeners(ChainTestListener.class)
-public class ElementActions_Test extends BaseTests{
+
+@Epic("Element Actions")
+public class ElementActions_Test extends BaseTests {
 
     //public SHAFT.GUI.WebDriver driver;
     public ThreadLocal<SHAFT.TestData.EXCEL> excelReader = new ThreadLocal<>();
     public ThreadLocal<SHAFT.TestData.JSON> jsonReader = new ThreadLocal<>();
-
-
-    @Test
-    @Description("""
+    @Owner("Ismail Elshafeiy")
+    @Severity(SeverityLevel.CRITICAL)
+    @Label("Label 1 for Click")
+    @Feature("Click")
+    @Story("As a user, I want to be able to click on an element so that I can interact with it.")
+    @Test (description ="""
              Using Actions Class to perform a Click on element and Hold it
              	then goes to specific location or and Release the Hold button
             	Mainly used in horizontal bars , Draw something in Canvas
@@ -30,8 +36,11 @@ public class ElementActions_Test extends BaseTests{
         driver.get().browser().navigateToURL("https://the-internet.herokuapp.com/horizontal_slider");
         driver.get().element().clickAndHold(By.xpath("//input[@type='range']"));
     }
-
-
+    @Owner("Ismail Elshafeiy 2")
+    @Severity(SeverityLevel.BLOCKER)
+    @Label("Label 1 for Hover")
+    @Feature("Hover")
+    @Story("As a user, I want to be able to hover on an element so that I can see the hidden elements.")
     @Test
     public void hoverAndHoverThenClick() {
         List<By> hoverLocators = new ArrayList<By>();
@@ -46,7 +55,7 @@ public class ElementActions_Test extends BaseTests{
     public void DoubleClick() {
         By box = By.id("message");
         driver.get().browser().navigateToURL("http://cookbook.seleniumacademy.com/DoubleClickDemo.html");
-        driver.get().element().getCSSProperty(box, "background-color");
+        driver.get().element().get().cssValue(box, "background-color");
         driver.get().verifyThat().element(box)
                 .cssProperty("background-color").isEqualTo("rgba(0, 0, 255, 1)");
         driver.get().element().doubleClick(box);
@@ -102,12 +111,11 @@ public class ElementActions_Test extends BaseTests{
         //append text to the end
         driver.get().element().typeAppend(textField, "this is added text");
         // copy the whole paragraph
-        driver.get().element().clipboardActions(textField, ClipboardAction.SELECT_ALL);
-        driver.get().element().clipboardActions(textField, ClipboardAction.COPY);
+        driver.get().element().clipboard().copyAll(textField);
         //replace original text using type
         driver.get().element().type(textField, "new text that overrides old content , ");
         //paste previously copied paragraph
-        driver.get().element().clipboardActions(textField, ClipboardAction.PASTE);
+        driver.get().element().clipboard().paste(textField);
     }
 
     @Test

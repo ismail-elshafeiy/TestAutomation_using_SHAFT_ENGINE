@@ -17,10 +17,8 @@ public class RegisterUserTests {
     private SHAFT.GUI.WebDriver driver;
     private SHAFT.API api;
     private SHAFT.TestData.JSON testData;
-    private String timeStamp = String.valueOf(System.currentTimeMillis());
+    private final String timeStamp = String.valueOf(System.currentTimeMillis());
 
-    // Test Cases
-    // @Issue("16")
     @TmsLink("55512219")
     @Test(description = "Register User Test - GUI")
     @Description("Given that I register with new user, When I enter valid data, Then I should be registered and logged in the the system")

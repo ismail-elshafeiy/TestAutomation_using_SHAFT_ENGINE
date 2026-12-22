@@ -13,12 +13,11 @@ import org.testng.annotations.Test;
 @Feature("User Management")
 @Story("Login")
 public class LoginUserApisTests {
-    // Variables
+
     private SHAFT.API api;
     private SHAFT.TestData.JSON testData;
     private String timeStamp;
 
-    // Test Cases
     @TmsLink("55512292")
     @Test(description = "Login User Test - API - Time Stamp")
     @Description("Given that I am a registered user, When I click in Signup/Login button, And I entered valid email and valid password, And I clicked on Login button, Then I should be logged in successfully to the system")
@@ -33,7 +32,6 @@ public class LoginUserApisTests {
                 .validateUserNotFound(testData.getTestData("UserMail.ApiTimeStamp") + timeStamp + "@gizasystems.com");
     }
 
-    //////////////////// Configurations \\\\\\\\\\\\\\\\\\\\
     @BeforeClass
     public void beforeClass() {
         testData = new SHAFT.TestData.JSON("LoginUserApisTestsTestData.json");
