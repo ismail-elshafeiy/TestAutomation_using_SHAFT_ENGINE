@@ -30,7 +30,3 @@ plugins:
 
       groupBy: [ "epic", "feature", "story" ]
 
-      # Collapse execution steps by default
-      setupExpansion: "collapsed"
-      testBodyExpansion: "expanded"
-      teardownExpansion: "collapsed"
