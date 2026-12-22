@@ -1,6 +1,5 @@
 package api.rest;
 
-import com.shaft.driver.SHAFT;
 import org.json.JSONObject;
 import com.shaft.api.RestActions;
 import io.qameta.allure.Step;

@@ -2,10 +2,9 @@ package examples.gui.web;
 
 import com.shaft.driver.SHAFT;
 import com.shaft.enums.internal.ClipboardAction;
-import io.qameta.allure.Epic;
-import io.qameta.allure.Feature;
-import io.qameta.allure.Story;
+import io.qameta.allure.*;
 import jdk.jfr.Description;
+import jdk.jfr.Label;
 import org.openqa.selenium.By;
 
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -16,17 +15,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 //@Listeners(ChainTestListener.class)
-@Feature("Element Actions")
+
+@Epic("Element Actions")
 public class ElementActions_Test extends BaseTests {
 
     //public SHAFT.GUI.WebDriver driver;
     public ThreadLocal<SHAFT.TestData.EXCEL> excelReader = new ThreadLocal<>();
     public ThreadLocal<SHAFT.TestData.JSON> jsonReader = new ThreadLocal<>();
-
-    @Epic("Click")
+    @Owner("Ismail Elshafeiy")
+    @Severity(SeverityLevel.CRITICAL)
+    @Label("Label 1 for Click")
+    @Feature("Click")
     @Story("As a user, I want to be able to click on an element so that I can interact with it.")
-    @Test
-    @Description("""
+    @Test (description ="""
              Using Actions Class to perform a Click on element and Hold it
              	then goes to specific location or and Release the Hold button
             	Mainly used in horizontal bars , Draw something in Canvas
@@ -35,8 +36,10 @@ public class ElementActions_Test extends BaseTests {
         driver.get().browser().navigateToURL("https://the-internet.herokuapp.com/horizontal_slider");
         driver.get().element().clickAndHold(By.xpath("//input[@type='range']"));
     }
-
-    @Epic("Hover")
+    @Owner("Ismail Elshafeiy 2")
+    @Severity(SeverityLevel.BLOCKER)
+    @Label("Label 1 for Hover")
+    @Feature("Hover")
     @Story("As a user, I want to be able to hover on an element so that I can see the hidden elements.")
     @Test
     public void hoverAndHoverThenClick() {

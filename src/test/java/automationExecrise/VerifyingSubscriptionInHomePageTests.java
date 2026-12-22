@@ -15,7 +15,7 @@ public class VerifyingSubscriptionInHomePageTests {
 
     private SHAFT.GUI.WebDriver driver;
     private SHAFT.TestData.JSON testData;
-    private String timeStamp = String.valueOf(System.currentTimeMillis());
+    private final String timeStamp = String.valueOf(System.currentTimeMillis());
 
 
     @TmsLink("55512381")

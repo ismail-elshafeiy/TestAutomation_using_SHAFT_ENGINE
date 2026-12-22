@@ -17,7 +17,7 @@ public class RegisterUserTests {
     private SHAFT.GUI.WebDriver driver;
     private SHAFT.API api;
     private SHAFT.TestData.JSON testData;
-    private String timeStamp = String.valueOf(System.currentTimeMillis());
+    private final String timeStamp = String.valueOf(System.currentTimeMillis());
 
     @TmsLink("55512219")
     @Test(description = "Register User Test - GUI")
